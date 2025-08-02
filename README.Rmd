@@ -29,16 +29,16 @@ This package is currently in active development. Core functionalities are being 
 Installation
 You can install the development version of methylbridgeR from GitHub like so:
 
-# install.packages("devtools")
-devtools::install_github("your-github-username/methylbridgeR")
-
-(Note: Please replace "your-github-username" with your actual GitHub username once the repository is created.)
+```{r, eval=FALSE}
+install.packages('devtools')
+devtools::install_github("rela-v/methylbridgeR")
+```
 
 Example
 This is a basic example which shows you how to use a core functionality of methylbridgeR: mapping probes from an array reference to your higher-resolution WGBS data and generating a unified matrix for deconvolution.
 
 First, let's load the package and some example data (conceptual):
-
+```{r, eval=FALSE}
 # Load the package
 library(methylbridgeR)
 library(dplyr)
@@ -80,17 +80,5 @@ print(mapped_data)
 # You can then use this data to generate a signature matrix
 # for deconvolution.
 # signature_matrix <- generate_signature_matrix(mapped_data, cell_states = ...)
-
+```
 This will produce a table of methylation values from your WGBS data, summarized to match the locations of your array probes, which is essential for creating a signature matrix.
-
-What is special about using README.Rmd instead of just README.md? You can include R chunks like so:
-
-summary(cars)
-
-You'll still need to render README.Rmd regularly, to keep README.md up-to-date. devtools::build_readme() is handy for this.
-
-You can also embed plots, for example:
-
-plot(pressure)
-
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
