@@ -4,7 +4,7 @@ output: github_document
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, include = FALSE}
+```{r setup, include=FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -16,38 +16,42 @@ knitr::opts_chunk$set(
 # methylbridgeR
 
 <!-- badges: start -->
-[![Codecov test coverage](https://codecov.io/gh/CogDisResLab/methylbridgeR/graph/badge.svg)](https://app.codecov.io/gh/CogDisResLab/methylbridgeR)
 <!-- badges: end -->
 
 A package for integrating diverse DNA methylation data from different platforms.
 
-The goal of methylbridgeR is to provide a robust computational framework for integrating and harmonizing DNA methylation data from different technologies, such as Whole-Genome Bisulfite Sequencing (WGBS) and microarray platforms (e.g., Illumina 450k/EPIC). This package aims to solve the problem of mapping, normalizing, and bridging these datasets to enable consistent cross-platform comparisons and downstream analyses like deconvolution.
+The goal of **methylbridgeR** is to provide a robust computational framework for integrating and harmonizing DNA methylation data from different technologies, such as Whole-Genome Bisulfite Sequencing (WGBS) and microarray platforms (e.g., Illumina 450k/EPIC). This package aims to solve the problem of mapping, normalizing, and bridging these datasets to enable consistent cross-platform comparisons and downstream analyses like deconvolution.
 
-Project Status
-This package is currently in active development. Core functionalities are being implemented to address the challenges of data ingestion, genomic coordinate standardization, intelligent mapping, and quantitative normalization between platforms.
+## Project Status
 
-Installation
-You can install the development version of methylbridgeR from GitHub like so:
+This package is currently in active development. Core functionalities are being implemented to address the challenges of:
 
-```{r, eval=FALSE}
-install.packages('devtools')
+- Data ingestion  
+- Genomic coordinate standardization  
+- Intelligent mapping  
+- Quantitative normalization between platforms
+
+## Installation
+
+You can install the development version of **methylbridgeR** from GitHub like so:
+
+``` {r, eval=FALSE}
+install.packages("devtools")
 devtools::install_github("rela-v/methylbridgeR")
 ```
 
-Example
-This is a basic example which shows you how to use a core functionality of methylbridgeR: mapping probes from an array reference to your higher-resolution WGBS data and generating a unified matrix for deconvolution.
+## Example
 
-First, let's load the package and some example data (conceptual):
-```{r, eval=FALSE}
+This is a basic example showing how to use a core functionality of `methylbridgeR`: mapping probes from an array reference to your higher-resolution WGBS data and generating a unified matrix for deconvolution.
+
+First, load the package and some conceptual example data:
+
+``` {r, eval=FALSE}
 # Load the package
 library(methylbridgeR)
 library(dplyr)
 
-# --- Conceptual Example Data ---
-# In a real scenario, you would load your actual data
-# from the 'data-raw/' directory.
-#
-# A WGBS dataset with CpG methylation values
+# Conceptual WGBS dataset
 wgbs_data <- tibble(
   chr = c("chr1", "chr1", "chr1"),
   start = c(100, 105, 115),
@@ -56,7 +60,7 @@ wgbs_data <- tibble(
   cell2 = c(0.85, 0.75, 0.15)
 )
 
-# An array annotation for a single probe
+# Array probe annotation
 array_annotation <- tibble(
   probe_id = "cg12345",
   chr = "chr1",
@@ -64,9 +68,7 @@ array_annotation <- tibble(
   end = 111
 )
 
-# --- Use the mapping function ---
-# Map the array probe to the WGBS data using a window-averaging strategy.
-# The 'map_array_to_wgbs' function would be a core feature of the package.
+# Map the array probe to WGBS data using a window-averaging strategy
 mapped_data <- map_array_to_wgbs(
   wgbs_data = wgbs_data,
   array_annotation = array_annotation,
@@ -74,11 +76,12 @@ mapped_data <- map_array_to_wgbs(
   window_size = 20
 )
 
-# Show the result - a unified, normalized matrix
+# Print the mapped result
 print(mapped_data)
 
-# You can then use this data to generate a signature matrix
-# for deconvolution.
+# Generate a signature matrix (hypothetical function)
 # signature_matrix <- generate_signature_matrix(mapped_data, cell_states = ...)
 ```
-This will produce a table of methylation values from your WGBS data, summarized to match the locations of your array probes, which is essential for creating a signature matrix.
+
+This will produce a table of methylation values from your WGBS data, summarized to match the locations of your array probes — essential for creating a signature matrix.
+

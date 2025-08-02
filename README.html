@@ -624,61 +624,57 @@ ingestion, genomic coordinate standardization, intelligent mapping, and
 quantitative normalization between platforms.</p>
 <p>Installation You can install the development version of methylbridgeR
 from GitHub like so:</p>
-<h1 id="installpackagesdevtools">install.packages(“devtools”)</h1>
-<p>devtools::install_github(“your-github-username/methylbridgeR”)</p>
-<p>(Note: Please replace “your-github-username” with your actual GitHub
-username once the repository is created.)</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&#39;devtools&#39;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;rela-v/methylbridgeR&quot;</span>)</span></code></pre></div>
 <p>Example This is a basic example which shows you how to use a core
 functionality of methylbridgeR: mapping probes from an array reference
 to your higher-resolution WGBS data and generating a unified matrix for
 deconvolution.</p>
 <p>First, let’s load the package and some example data (conceptual):</p>
-<h1 id="load-the-package">Load the package</h1>
-<p>library(methylbridgeR) library(dplyr)</p>
-<h1 id="id_-conceptual-example-data-">— Conceptual Example Data —</h1>
-<h1 id="in-a-real-scenario-you-would-load-your-actual-data">In a real
-scenario, you would load your actual data</h1>
-<h1 id="from-the-data-raw-directory">from the ‘data-raw/’
-directory.</h1>
-<h1></h1>
-<h1 id="a-wgbs-dataset-with-cpg-methylation-values">A WGBS dataset with
-CpG methylation values</h1>
-<p>wgbs_data &lt;- tibble( chr = c(“chr1”, “chr1”, “chr1”), start =
-c(100, 105, 115), end = c(101, 106, 116), cell1 = c(0.9, 0.8, 0.1),
-cell2 = c(0.85, 0.75, 0.15) )</p>
-<h1 id="an-array-annotation-for-a-single-probe">An array annotation for
-a single probe</h1>
-<p>array_annotation &lt;- tibble( probe_id = “cg12345”, chr = “chr1”,
-start = 110, end = 111 )</p>
-<h1 id="id_-use-the-mapping-function-">— Use the mapping function —</h1>
-<h1 id="map-the-array-probe-to-the-wgbs-data-using-a-window-averaging-strategy">Map
-the array probe to the WGBS data using a window-averaging strategy.</h1>
-<h1 id="the-map_array_to_wgbs-function-would-be-a-core-feature-of-the-package">The
-‘map_array_to_wgbs’ function would be a core feature of the
-package.</h1>
-<p>mapped_data &lt;- map_array_to_wgbs( wgbs_data = wgbs_data,
-array_annotation = array_annotation, mapping_strategy =
-“window_averaging”, window_size = 20 )</p>
-<h1 id="show-the-result---a-unified-normalized-matrix">Show the result -
-a unified, normalized matrix</h1>
-<p>print(mapped_data)</p>
-<h1 id="you-can-then-use-this-data-to-generate-a-signature-matrix">You
-can then use this data to generate a signature matrix</h1>
-<h1 id="for-deconvolution">for deconvolution.</h1>
-<h1 id="signature_matrix---generate_signature_matrixmapped_data-cell_states--">signature_matrix
-&lt;- generate_signature_matrix(mapped_data, cell_states = …)</h1>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Load the package</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">library</span>(methylbridgeR)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co"># --- Conceptual Example Data ---</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># In a real scenario, you would load your actual data</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># from the &#39;data-raw/&#39; directory.</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co"># A WGBS dataset with CpG methylation values</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>wgbs_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  <span class="at">chr =</span> <span class="fu">c</span>(<span class="st">&quot;chr1&quot;</span>, <span class="st">&quot;chr1&quot;</span>, <span class="st">&quot;chr1&quot;</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">105</span>, <span class="dv">115</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="at">end =</span> <span class="fu">c</span>(<span class="dv">101</span>, <span class="dv">106</span>, <span class="dv">116</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  <span class="at">cell1 =</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.8</span>, <span class="fl">0.1</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>  <span class="at">cell2 =</span> <span class="fu">c</span>(<span class="fl">0.85</span>, <span class="fl">0.75</span>, <span class="fl">0.15</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>)</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co"># An array annotation for a single probe</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>array_annotation <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  <span class="at">probe_id =</span> <span class="st">&quot;cg12345&quot;</span>,</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>  <span class="at">chr =</span> <span class="st">&quot;chr1&quot;</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>  <span class="at">start =</span> <span class="dv">110</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>  <span class="at">end =</span> <span class="dv">111</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>)</span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co"># --- Use the mapping function ---</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co"># Map the array probe to the WGBS data using a window-averaging strategy.</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co"># The &#39;map_array_to_wgbs&#39; function would be a core feature of the package.</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a>mapped_data <span class="ot">&lt;-</span> <span class="fu">map_array_to_wgbs</span>(</span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a>  <span class="at">wgbs_data =</span> wgbs_data,</span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a>  <span class="at">array_annotation =</span> array_annotation,</span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a>  <span class="at">mapping_strategy =</span> <span class="st">&quot;window_averaging&quot;</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a>  <span class="at">window_size =</span> <span class="dv">20</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a>)</span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co"># Show the result - a unified, normalized matrix</span></span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a><span class="fu">print</span>(mapped_data)</span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a><span class="co"># You can then use this data to generate a signature matrix</span></span>
+<span id="cb2-40"><a href="#cb2-40" tabindex="-1"></a><span class="co"># for deconvolution.</span></span>
+<span id="cb2-41"><a href="#cb2-41" tabindex="-1"></a><span class="co"># signature_matrix &lt;- generate_signature_matrix(mapped_data, cell_states = ...)</span></span></code></pre></div>
 <p>This will produce a table of methylation values from your WGBS data,
 summarized to match the locations of your array probes, which is
 essential for creating a signature matrix.</p>
-<p>What is special about using README.Rmd instead of just README.md? You
-can include R chunks like so:</p>
-<p>summary(cars)</p>
-<p>You’ll still need to render README.Rmd regularly, to keep README.md
-up-to-date. devtools::build_readme() is handy for this.</p>
-<p>You can also embed plots, for example:</p>
-<p>plot(pressure)</p>
-<p>In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub and CRAN.</p>
 
 </body>
 </html>
