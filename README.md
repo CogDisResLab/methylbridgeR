@@ -5,6 +5,8 @@
 
 <!-- badges: start -->
 
+[![Codecov test
+coverage](https://codecov.io/gh/CogDisResLab/methylbridgeR/graph/badge.svg)](https://app.codecov.io/gh/CogDisResLab/methylbridgeR)
 <!-- badges: end -->
 
 A package for integrating diverse DNA methylation data from different
