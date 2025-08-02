@@ -35,7 +35,7 @@ like so:
 
 ``` r
 install.packages("devtools")
-devtools::install_github("rela-v/methylbridgeR")
+devtools::install_github("CogDisResLab/methylbridgeR")
 ```
 
 ## Example
